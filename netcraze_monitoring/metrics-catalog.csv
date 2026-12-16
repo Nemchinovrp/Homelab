@@ -1,0 +1,181 @@
+metric_family,type,series_at_verification,description
+netcraze_arp_entries,gauge,1,arp entries
+netcraze_arp_state_entries,gauge,4,arp state entries
+netcraze_bridge_member_link_up,gauge,8,bridge member link up
+netcraze_client_connections,gauge,10,client connections
+netcraze_client_details,gauge,31,client details
+netcraze_client_dhcp_expires_seconds,gauge,10,client dhcp expires seconds
+netcraze_client_first_seen_age_seconds,gauge,11,client first seen age seconds
+netcraze_client_info,gauge,31,client info
+netcraze_client_last_seen_age_seconds,gauge,11,client last seen age seconds
+netcraze_client_online,gauge,31,client online
+netcraze_client_priority,gauge,31,client priority
+netcraze_client_registered,gauge,31,client registered
+netcraze_client_rx_bytes,counter,31,client rx bytes total
+netcraze_client_shaping_kbps,gauge,62,client shaping kbps
+netcraze_client_signal_dbm,gauge,5,client signal dbm
+netcraze_client_tx_bytes,counter,31,client tx bytes total
+netcraze_client_uptime_seconds,gauge,31,client uptime seconds
+netcraze_client_wifi_associated,gauge,5,client wifi associated
+netcraze_client_wifi_association_uptime_seconds,gauge,5,client wifi association uptime seconds
+netcraze_client_wifi_channel_width_mhz,gauge,5,client wifi channel width mhz
+netcraze_client_wifi_feature,gauge,72,client wifi feature
+netcraze_client_wifi_guard_interval_ns,gauge,5,client wifi guard interval ns
+netcraze_client_wifi_mcs,gauge,5,client wifi mcs
+netcraze_client_wifi_radio_receive_bytes,counter,5,client wifi radio receive bytes total
+netcraze_client_wifi_radio_transmit_bytes,counter,5,client wifi radio transmit bytes total
+netcraze_client_wifi_rx_rate_mbps,gauge,5,client wifi rx rate mbps
+netcraze_client_wifi_spatial_streams,gauge,5,client wifi spatial streams
+netcraze_client_wifi_tx_rate_mbps,gauge,5,client wifi tx rate mbps
+netcraze_client_wired_link_mbps,gauge,3,client wired link mbps
+netcraze_collector_success,gauge,61,collector success
+netcraze_collector_supported,gauge,61,collector supported
+netcraze_connections_capacity,gauge,1,connections capacity
+netcraze_connections_free,gauge,1,connections free
+netcraze_conntrack_entries,gauge,10,conntrack entries
+netcraze_cpu_mode_percent,gauge,28,cpu mode percent
+netcraze_cpu_percent,gauge,1,cpu percent
+netcraze_cpu_statistics_interval_seconds,gauge,1,cpu statistics interval seconds
+netcraze_dhcp_lease_count,gauge,1,dhcp lease count
+netcraze_dhcp_lease_expires_seconds,gauge,14,dhcp lease expires seconds
+netcraze_dhcp_lease_info,gauge,15,dhcp lease info
+netcraze_dns_encrypted_upstreams,gauge,14,dns encrypted upstreams
+netcraze_dns_proxy_cache_hit_ratio,gauge,7,dns proxy cache hit ratio
+netcraze_dns_proxy_cache_hits,counter,7,dns proxy cache hits total
+netcraze_dns_proxy_forwarded,counter,7,dns proxy forwarded total
+netcraze_dns_proxy_memory_bytes,gauge,7,dns proxy memory bytes
+netcraze_dns_proxy_requests,counter,7,dns proxy requests total
+netcraze_dns_proxy_statistics_parsed,gauge,7,dns proxy statistics parsed
+netcraze_dns_server_info,gauge,2,dns server info
+netcraze_dns_upstream_answers,counter,43,dns upstream answers total
+netcraze_dns_upstream_average_response_seconds,gauge,43,dns upstream average response seconds
+netcraze_dns_upstream_median_response_seconds,gauge,43,dns upstream median response seconds
+netcraze_dns_upstream_nxdomain,counter,43,dns upstream nxdomain total
+netcraze_dns_upstream_rank,gauge,43,dns upstream rank
+netcraze_dns_upstream_requests,counter,43,dns upstream requests total
+netcraze_ethernet_port_auto_negotiation,gauge,4,ethernet port auto negotiation
+netcraze_ethernet_port_eee,gauge,4,ethernet port eee
+netcraze_ethernet_port_flow_control,gauge,4,ethernet port flow control
+netcraze_ethernet_port_info,gauge,6,ethernet port info
+netcraze_ethernet_port_link_up,gauge,6,ethernet port link up
+netcraze_ethernet_port_public,gauge,4,ethernet port public
+netcraze_ethernet_port_speed_mbps,gauge,4,ethernet port speed mbps
+netcraze_firmware_capability,gauge,69,firmware capability
+netcraze_info,gauge,1,info
+netcraze_interface_connected,gauge,34,interface connected
+netcraze_interface_default_gateway,gauge,9,interface default gateway
+netcraze_interface_details,gauge,40,interface details
+netcraze_interface_global,gauge,23,interface global
+netcraze_interface_info,gauge,40,interface info
+netcraze_interface_layer_running,gauge,157,interface layer running
+netcraze_interface_link_up,gauge,40,interface link up
+netcraze_interface_mtu_bytes,gauge,34,interface mtu bytes
+netcraze_interface_priority,gauge,9,interface priority
+netcraze_interface_receive_bytes,counter,40,interface receive bytes total
+netcraze_interface_receive_dropped,counter,40,interface receive dropped total
+netcraze_interface_receive_errors,counter,40,interface receive errors total
+netcraze_interface_receive_packets,counter,40,interface receive packets total
+netcraze_interface_rx_broadcast_packets,counter,40,interface rx broadcast packets total
+netcraze_interface_rx_multicast_packets,counter,40,interface rx multicast packets total
+netcraze_interface_rxspeed_bytes_per_second,gauge,31,interface rxspeed bytes per second
+netcraze_interface_temperature_celsius,gauge,2,interface temperature celsius
+netcraze_interface_transmit_bytes,counter,40,interface transmit bytes total
+netcraze_interface_transmit_dropped,counter,40,interface transmit dropped total
+netcraze_interface_transmit_errors,counter,40,interface transmit errors total
+netcraze_interface_transmit_packets,counter,40,interface transmit packets total
+netcraze_interface_tx_broadcast_packets,counter,40,interface tx broadcast packets total
+netcraze_interface_tx_multicast_packets,counter,40,interface tx multicast packets total
+netcraze_interface_tx_queue_length,gauge,34,interface tx queue length
+netcraze_interface_txspeed_bytes_per_second,gauge,31,interface txspeed bytes per second
+netcraze_interface_up,gauge,34,interface up
+netcraze_interface_uptime_seconds,gauge,10,interface uptime seconds
+netcraze_interface_wan,gauge,40,interface wan
+netcraze_internet_check,gauge,6,internet check
+netcraze_internet_check_failures,gauge,2,internet check failures
+netcraze_last_success_timestamp_seconds,gauge,1,last success timestamp seconds
+netcraze_memory_buffers_bytes,gauge,1,memory buffers bytes
+netcraze_memory_cache_bytes,gauge,1,memory cache bytes
+netcraze_memory_free_bytes,gauge,1,memory free bytes
+netcraze_memory_total_bytes,gauge,1,memory total bytes
+netcraze_memory_used_reported_bytes,gauge,1,memory used reported bytes
+netcraze_mesh_associations,gauge,2,mesh associations
+netcraze_mesh_backhaul_channel_width_mhz,gauge,2,mesh backhaul channel width mhz
+netcraze_mesh_backhaul_cost,gauge,2,mesh backhaul cost
+netcraze_mesh_backhaul_feature,gauge,12,mesh backhaul feature
+netcraze_mesh_backhaul_info,gauge,2,mesh backhaul info
+netcraze_mesh_backhaul_mcs,gauge,2,mesh backhaul mcs
+netcraze_mesh_backhaul_signal_dbm,gauge,2,mesh backhaul signal dbm
+netcraze_mesh_backhaul_spatial_streams,gauge,2,mesh backhaul spatial streams
+netcraze_mesh_backhaul_tx_rate_mbps,gauge,2,mesh backhaul tx rate mbps
+netcraze_mesh_backhaul_uptime_seconds,gauge,2,mesh backhaul uptime seconds
+netcraze_mesh_cpu_percent,gauge,2,mesh cpu percent
+netcraze_mesh_info,gauge,2,mesh info
+netcraze_mesh_internet_available,gauge,2,mesh internet available
+netcraze_mesh_member_count,gauge,1,mesh member count
+netcraze_mesh_memory_total_bytes,gauge,2,mesh memory total bytes
+netcraze_mesh_memory_used_bytes,gauge,2,mesh memory used bytes
+netcraze_mesh_rci_errors,gauge,2,mesh rci errors
+netcraze_mesh_station_receive_bytes,counter,2,mesh station receive bytes total
+netcraze_mesh_station_rx_rate_mbps,gauge,2,mesh station rx rate mbps
+netcraze_mesh_station_signal_dbm,gauge,2,mesh station signal dbm
+netcraze_mesh_station_transmit_bytes,counter,2,mesh station transmit bytes total
+netcraze_mesh_station_tx_rate_mbps,gauge,2,mesh station tx rate mbps
+netcraze_mesh_station_uptime_seconds,gauge,2,mesh station uptime seconds
+netcraze_mesh_update_available,gauge,2,mesh update available
+netcraze_mesh_uptime_seconds,gauge,2,mesh uptime seconds
+netcraze_ntp_accurate,gauge,1,ntp accurate
+netcraze_ntp_ndsstime,gauge,1,ntp ndsstime
+netcraze_ntp_server_info,gauge,1,ntp server info
+netcraze_ntp_sync_age_seconds,gauge,1,ntp sync age seconds
+netcraze_ntp_synchronized,gauge,1,ntp synchronized
+netcraze_ntp_usertime,gauge,1,ntp usertime
+netcraze_parser_success,gauge,8,parser success
+netcraze_pingcheck_failure,counter,1,pingcheck failure total
+netcraze_pingcheck_pass,gauge,1,pingcheck pass
+netcraze_pingcheck_success,counter,1,pingcheck success total
+netcraze_poll_duration_seconds,gauge,1,poll duration seconds
+netcraze_port_link_up,gauge,6,port link up
+netcraze_port_speed_mbps,gauge,4,port speed mbps
+netcraze_process_count,gauge,1,process count
+netcraze_process_cpu_percent,gauge,108,process cpu percent
+netcraze_process_data_bytes,gauge,27,process data bytes
+netcraze_process_instances,gauge,109,process instances
+netcraze_process_open_fds,gauge,108,process open fds
+netcraze_process_resident_bytes,gauge,27,process resident bytes
+netcraze_process_stack_bytes,gauge,27,process stack bytes
+netcraze_process_state_count,gauge,2,process state count
+netcraze_process_swap_bytes,gauge,27,process swap bytes
+netcraze_process_threads,gauge,108,process threads
+netcraze_process_virtual_bytes,gauge,27,process virtual bytes
+netcraze_rci_up,gauge,1,rci up
+netcraze_route_count,gauge,2,route count
+netcraze_route_default_info,gauge,4,route default info
+netcraze_route_interface_count,gauge,15,route interface count
+netcraze_storage_device_size_bytes,gauge,1,storage device size bytes
+netcraze_storage_free_bytes,gauge,1,storage free bytes
+netcraze_storage_info,gauge,1,storage info
+netcraze_storage_mounted,gauge,1,storage mounted
+netcraze_storage_total_bytes,gauge,1,storage total bytes
+netcraze_swap_free_bytes,gauge,1,swap free bytes
+netcraze_swap_total_bytes,gauge,1,swap total bytes
+netcraze_upnp_mapping_bytes,counter,1,upnp mapping bytes total
+netcraze_upnp_mapping_count,gauge,1,upnp mapping count
+netcraze_upnp_mapping_info,gauge,1,upnp mapping info
+netcraze_upnp_mapping_packets,counter,1,upnp mapping packets total
+netcraze_uptime_seconds,gauge,1,uptime seconds
+netcraze_wifi_ap_associated_clients,gauge,14,wifi ap associated clients
+netcraze_wifi_ap_info,gauge,14,wifi ap info
+netcraze_wifi_radio_channel,gauge,2,wifi radio channel
+netcraze_wifi_radio_channel_width_mhz,gauge,2,wifi radio channel width mhz
+netcraze_wifi_radio_enabled,gauge,2,wifi radio enabled
+netcraze_wifi_radio_occupied_channel_count,gauge,2,wifi radio occupied channel count
+netcraze_wifi_radio_reported_bitrate_bps,gauge,2,wifi radio reported bitrate bps
+netcraze_wifi_radio_temperature_celsius,gauge,2,wifi radio temperature celsius
+netcraze_wireguard_interface_up,gauge,5,wireguard interface up
+netcraze_wireguard_peer_enabled,gauge,5,wireguard peer enabled
+netcraze_wireguard_peer_handshake_age_seconds,gauge,4,wireguard peer handshake age seconds
+netcraze_wireguard_peer_handshake_seen,gauge,5,wireguard peer handshake seen
+netcraze_wireguard_peer_info,gauge,5,wireguard peer info
+netcraze_wireguard_peer_online,gauge,5,wireguard peer online
+netcraze_wireguard_peer_receive_bytes,counter,5,wireguard peer receive bytes total
+netcraze_wireguard_peer_transmit_bytes,counter,5,wireguard peer transmit bytes total

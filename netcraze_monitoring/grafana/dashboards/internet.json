@@ -6,7 +6,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "30s",
   "time": {
     "from": "now-3h",
@@ -14,30 +14,12 @@
   },
   "links": [
     {
-      "title": "Обзор",
-      "type": "link",
-      "url": "/d/netcraze-overview",
-      "includeVars": true,
-      "keepTime": true
-    },
-    {
-      "title": "Интерфейсы / VPN",
-      "type": "link",
-      "url": "/d/netcraze-interfaces",
-      "includeVars": true,
-      "keepTime": true
-    },
-    {
-      "title": "Устройства / Wi-Fi",
-      "type": "link",
-      "url": "/d/netcraze-clients",
-      "includeVars": true,
-      "keepTime": true
-    },
-    {
-      "title": "Качество интернета",
-      "type": "link",
-      "url": "/d/netcraze-internet",
+      "type": "dashboards",
+      "title": "Разделы Netcraze",
+      "tags": [
+        "Netcraze"
+      ],
+      "asDropdown": true,
       "includeVars": true,
       "keepTime": true
     }
@@ -66,8 +48,8 @@
           "expr": "probe_success{job=\"icmp\"}",
           "refId": "A",
           "legendFormat": "{{instance}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -104,6 +86,16 @@
                   "color": "green"
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
             }
           ]
         },
@@ -119,7 +111,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -142,8 +134,8 @@
           "expr": "probe_success{job=\"dns\"}",
           "refId": "A",
           "legendFormat": "{{instance}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -180,6 +172,16 @@
                   "color": "green"
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
             }
           ]
         },
@@ -195,7 +197,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -218,8 +220,8 @@
           "expr": "probe_success{job=\"https\"}",
           "refId": "A",
           "legendFormat": "{{instance}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -256,6 +258,16 @@
                   "color": "green"
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
             }
           ]
         },
@@ -271,7 +283,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -324,7 +336,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -393,7 +417,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -462,7 +498,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -531,7 +579,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -594,14 +654,60 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
       "options": {
         "showHeader": true,
         "cellHeight": "sm"
-      }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true,
+              "instance": true,
+              "router": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value": "Значение",
+              "interface": "Интерфейс",
+              "name": "Имя",
+              "description": "Описание",
+              "mac": "MAC",
+              "ip": "IP",
+              "model": "Модель",
+              "firmware": "Прошивка",
+              "process": "Процесс",
+              "node": "Узел",
+              "segment": "Сегмент",
+              "security": "Защита",
+              "connection": "Подключение",
+              "state": "Состояние",
+              "protocol": "Протокол",
+              "profile": "Профиль",
+              "server": "Сервер",
+              "proxy": "DNS-профиль"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 9,
@@ -661,6 +767,16 @@
                   "color": "green"
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
             }
           ]
         },
@@ -669,7 +785,41 @@
       "options": {
         "showHeader": true,
         "cellHeight": "sm"
-      }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true,
+              "instance": true,
+              "router": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value": "Значение",
+              "interface": "Интерфейс",
+              "name": "Имя",
+              "description": "Описание",
+              "mac": "MAC",
+              "ip": "IP",
+              "model": "Модель",
+              "firmware": "Прошивка",
+              "process": "Процесс",
+              "node": "Узел",
+              "segment": "Сегмент",
+              "security": "Защита",
+              "connection": "Подключение",
+              "state": "Состояние",
+              "protocol": "Протокол",
+              "profile": "Профиль",
+              "server": "Сервер",
+              "proxy": "DNS-профиль"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 10,
@@ -729,6 +879,16 @@
                   "color": "green"
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
             }
           ]
         },
@@ -737,7 +897,41 @@
       "options": {
         "showHeader": true,
         "cellHeight": "sm"
-      }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true,
+              "instance": true,
+              "router": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value": "Значение",
+              "interface": "Интерфейс",
+              "name": "Имя",
+              "description": "Описание",
+              "mac": "MAC",
+              "ip": "IP",
+              "model": "Модель",
+              "firmware": "Прошивка",
+              "process": "Процесс",
+              "node": "Узел",
+              "segment": "Сегмент",
+              "security": "Защита",
+              "connection": "Подключение",
+              "state": "Состояние",
+              "protocol": "Протокол",
+              "profile": "Профиль",
+              "server": "Сервер",
+              "proxy": "DNS-профиль"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 11,
@@ -759,8 +953,8 @@
           "expr": "time() - netcraze_last_success_timestamp_seconds",
           "refId": "A",
           "legendFormat": "{{interface}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -783,7 +977,19 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -797,7 +1003,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -820,8 +1026,8 @@
           "expr": "netcraze_poll_duration_seconds",
           "refId": "A",
           "legendFormat": "{{interface}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -844,7 +1050,19 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -858,7 +1076,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     }
   ],

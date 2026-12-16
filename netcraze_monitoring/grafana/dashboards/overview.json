@@ -6,7 +6,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "30s",
   "time": {
     "from": "now-3h",
@@ -14,30 +14,12 @@
   },
   "links": [
     {
-      "title": "Обзор",
-      "type": "link",
-      "url": "/d/netcraze-overview",
-      "includeVars": true,
-      "keepTime": true
-    },
-    {
-      "title": "Интерфейсы / VPN",
-      "type": "link",
-      "url": "/d/netcraze-interfaces",
-      "includeVars": true,
-      "keepTime": true
-    },
-    {
-      "title": "Устройства / Wi-Fi",
-      "type": "link",
-      "url": "/d/netcraze-clients",
-      "includeVars": true,
-      "keepTime": true
-    },
-    {
-      "title": "Качество интернета",
-      "type": "link",
-      "url": "/d/netcraze-internet",
+      "type": "dashboards",
+      "title": "Разделы Netcraze",
+      "tags": [
+        "Netcraze"
+      ],
+      "asDropdown": true,
       "includeVars": true,
       "keepTime": true
     }
@@ -90,8 +72,8 @@
           "expr": "netcraze_rci_up",
           "refId": "A",
           "legendFormat": "{{interface}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -128,6 +110,16 @@
                   "color": "green"
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
             }
           ]
         },
@@ -143,7 +135,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -166,8 +158,8 @@
           "expr": "netcraze_cpu_percent",
           "refId": "A",
           "legendFormat": "{{interface}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -190,7 +182,19 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -204,12 +208,12 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
       "id": 3,
-      "title": "RAM занята, включая кэш",
+      "title": "RAM занята (оценка роутера)",
       "description": "",
       "type": "stat",
       "datasource": {
@@ -224,11 +228,11 @@
       },
       "targets": [
         {
-          "expr": "100 * (1 - netcraze_memory_free_bytes / netcraze_memory_total_bytes)",
+          "expr": "100 * netcraze_memory_used_reported_bytes / netcraze_memory_total_bytes",
           "refId": "A",
           "legendFormat": "{{interface}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -251,7 +255,19 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -265,7 +281,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -288,8 +304,8 @@
           "expr": "netcraze_uptime_seconds",
           "refId": "A",
           "legendFormat": "{{interface}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -312,7 +328,19 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -326,7 +354,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -349,8 +377,8 @@
           "expr": "sum(netcraze_client_online)",
           "refId": "A",
           "legendFormat": "{{interface}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -373,7 +401,19 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -387,7 +427,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -410,8 +450,8 @@
           "expr": "netcraze_connections_capacity - netcraze_connections_free",
           "refId": "A",
           "legendFormat": "{{interface}}",
-          "instant": false,
-          "range": true,
+          "instant": true,
+          "range": false,
           "format": "time_series"
         }
       ],
@@ -434,7 +474,19 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -448,7 +500,7 @@
         },
         "textMode": "auto",
         "colorMode": "value",
-        "graphMode": "area"
+        "graphMode": "none"
       }
     },
     {
@@ -501,7 +553,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -586,7 +650,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -607,8 +683,8 @@
     },
     {
       "id": 9,
-      "title": "Приём — выбранные интерфейсы",
-      "description": "Выберите фактический WAN в списке. Каждый интерфейс — отдельная линия. Не складывайте WAN, мосты и VPN: один пакет проходит несколько интерфейсов.",
+      "title": "Интернет: приём по WAN",
+      "description": "Только физические интернет-подключения. Каждый WAN отдельно; VPN и мосты не суммируются.",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -622,9 +698,9 @@
       },
       "targets": [
         {
-          "expr": "8 * rate(netcraze_interface_receive_bytes_total{interface=~\"$interface\"}[$__rate_interval])",
+          "expr": "(8 * rate(netcraze_interface_receive_bytes_total[$__rate_interval]) and on(interface,router) (netcraze_interface_wan == 1)) * on(interface,router) group_left(description) netcraze_interface_details",
           "refId": "A",
-          "legendFormat": "{{interface}}",
+          "legendFormat": "{{description}}",
           "instant": false,
           "range": true,
           "format": "time_series"
@@ -655,7 +731,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -676,7 +764,7 @@
     },
     {
       "id": 10,
-      "title": "Передача — выбранные интерфейсы",
+      "title": "Интернет: передача по WAN",
       "description": "",
       "type": "timeseries",
       "datasource": {
@@ -691,9 +779,9 @@
       },
       "targets": [
         {
-          "expr": "8 * rate(netcraze_interface_transmit_bytes_total{interface=~\"$interface\"}[$__rate_interval])",
+          "expr": "(8 * rate(netcraze_interface_transmit_bytes_total[$__rate_interval]) and on(interface,router) (netcraze_interface_wan == 1)) * on(interface,router) group_left(description) netcraze_interface_details",
           "refId": "A",
-          "legendFormat": "{{interface}}",
+          "legendFormat": "{{description}}",
           "instant": false,
           "range": true,
           "format": "time_series"
@@ -724,7 +812,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -801,7 +901,19 @@
             "lineWidth": 2,
             "fillOpacity": 8,
             "spanNulls": false
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -864,14 +976,60 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
       "options": {
         "showHeader": true,
         "cellHeight": "sm"
-      }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true,
+              "instance": true,
+              "router": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value": "Значение",
+              "interface": "Интерфейс",
+              "name": "Имя",
+              "description": "Описание",
+              "mac": "MAC",
+              "ip": "IP",
+              "model": "Модель",
+              "firmware": "Прошивка",
+              "process": "Процесс",
+              "node": "Узел",
+              "segment": "Сегмент",
+              "security": "Защита",
+              "connection": "Подключение",
+              "state": "Состояние",
+              "protocol": "Протокол",
+              "profile": "Профиль",
+              "server": "Сервер",
+              "proxy": "DNS-профиль"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 13,
@@ -917,14 +1075,61 @@
                 "value": 80
               }
             ]
-          }
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
       "options": {
         "showHeader": true,
         "cellHeight": "sm"
-      }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true,
+              "instance": true,
+              "router": true,
+              "__name__": true,
+              "Value": true
+            },
+            "renameByName": {
+              "Value": "Значение",
+              "interface": "Интерфейс",
+              "name": "Имя",
+              "description": "Описание",
+              "mac": "MAC",
+              "ip": "IP",
+              "model": "Модель",
+              "firmware": "Прошивка",
+              "process": "Процесс",
+              "node": "Узел",
+              "segment": "Сегмент",
+              "security": "Защита",
+              "connection": "Подключение",
+              "state": "Состояние",
+              "protocol": "Протокол",
+              "profile": "Профиль",
+              "server": "Сервер",
+              "proxy": "DNS-профиль"
+            }
+          }
+        }
+      ]
     },
     {
       "id": 14,
@@ -984,6 +1189,16 @@
                   "color": "green"
                 }
               }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
             }
           ]
         },
@@ -992,6 +1207,385 @@
       "options": {
         "showHeader": true,
         "cellHeight": "sm"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true,
+              "instance": true,
+              "router": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value": "Значение",
+              "interface": "Интерфейс",
+              "name": "Имя",
+              "description": "Описание",
+              "mac": "MAC",
+              "ip": "IP",
+              "model": "Модель",
+              "firmware": "Прошивка",
+              "process": "Процесс",
+              "node": "Узел",
+              "segment": "Сегмент",
+              "security": "Защита",
+              "connection": "Подключение",
+              "state": "Состояние",
+              "protocol": "Протокол",
+              "profile": "Профиль",
+              "server": "Сервер",
+              "proxy": "DNS-профиль"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Основной маршрут IPv4",
+      "description": "",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "expr": "netcraze_route_default_info{family=\"ipv4\",floating=\"false\"}",
+          "refId": "A",
+          "legendFormat": "{{interface}}",
+          "instant": true,
+          "range": false,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "Нет данных",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true,
+              "instance": true,
+              "router": true,
+              "__name__": true,
+              "Value": true
+            },
+            "renameByName": {
+              "Value": "Значение",
+              "interface": "Интерфейс",
+              "name": "Имя",
+              "description": "Описание",
+              "mac": "MAC",
+              "ip": "IP",
+              "model": "Модель",
+              "firmware": "Прошивка",
+              "process": "Процесс",
+              "node": "Узел",
+              "segment": "Сегмент",
+              "security": "Защита",
+              "connection": "Подключение",
+              "state": "Состояние",
+              "protocol": "Протокол",
+              "profile": "Профиль",
+              "server": "Сервер",
+              "proxy": "DNS-профиль"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Проверки WAN самого роутера",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 36,
+        "w": 12,
+        "h": 6
+      },
+      "targets": [
+        {
+          "expr": "netcraze_pingcheck_pass",
+          "refId": "A",
+          "legendFormat": "{{interface}}",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bool",
+          "noValue": "Нет данных",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Нет / сбой",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Да / OK",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 17,
+      "title": "Доступность Mesh-узлов",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 42,
+        "w": 12,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "netcraze_mesh_internet_available * on(node,router) group_left(name) netcraze_mesh_info",
+          "refId": "A",
+          "legendFormat": "{{name}}",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bool",
+          "noValue": "Нет данных",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Нет / сбой",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Да / OK",
+                  "color": "green"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 18,
+      "title": "Возраст WireGuard handshake",
+      "description": "Секунды с последнего handshake. Отсутствие handshake отмечено отдельно в разделе VPN; выключенные туннели не считаются аварией.",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 42,
+        "w": 12,
+        "h": 5
+      },
+      "targets": [
+        {
+          "expr": "netcraze_wireguard_peer_handshake_age_seconds",
+          "refId": "A",
+          "legendFormat": "{{interface}}",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "Нет данных",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Нет данных",
+                  "color": "gray"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none"
       }
     }
   ],

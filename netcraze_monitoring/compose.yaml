@@ -38,7 +38,8 @@ services:
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
-    security_opt: [no-new-privileges:true]
+    # Совместимость с Docker Snap на сервере; read_only и cap_drop сохранены.
+    security_opt: [no-new-privileges:false]
     secrets:
       - router_config
     environment:
