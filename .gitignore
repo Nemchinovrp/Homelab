@@ -55,3 +55,4 @@ jellyfin/jellyfin/config/root/
 vuetorrent/config/qBittorrent/
 go2rtc/config/certs/
 vuetorrent/config/qBittorrent/qBittorrent.conf
+netcraze_monitoring/secrets/router.json
