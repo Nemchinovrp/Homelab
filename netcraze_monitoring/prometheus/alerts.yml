@@ -1,0 +1,47 @@
+groups:
+  - name: netcraze
+    rules:
+      - alert: RouterMetricsUnavailable
+        expr: netcraze_rci_up == 0 or up{job="netcraze"} == 0 or absent(up{job="netcraze"})
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Метрики роутера недоступны
+          description: Проверьте адрес, учётную запись и состояние сборщика RCI.
+      - alert: RouterCollectionStalled
+        expr: time() - netcraze_last_success_timestamp_seconds > 120
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Сбор метрик остановился
+      - alert: RouterHighCPU
+        expr: netcraze_cpu_percent > 90
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: CPU роутера выше 90% в течение 5 минут
+      - alert: ConnectionTableAlmostFull
+        expr: (1 - netcraze_connections_free / netcraze_connections_capacity) > 0.9
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: Таблица соединений заполнена более чем на 90%
+      - alert: InternetProbesFailing
+        expr: max(probe_success{job="icmp",location="internet"}) == 0 and min(up{job="icmp",location="internet"}) == 1
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Обе внешние ICMP-проверки не проходят
+          description: Проверьте HTTPS и DNS; блокировка ICMP сама по себе не доказывает отключение интернета.
+      - alert: RouterDNSFailure
+        expr: probe_success{job="dns",instance="192.168.8.1:53"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: DNS роутера не проходит проверку
+      - alert: ProbeScrapeFailure
+        expr: up{job=~"icmp|dns|https"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Prometheus не получает результат сетевой проверки

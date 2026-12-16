@@ -1,0 +1,61 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+rule_files:
+  - /etc/prometheus/alerts.yml
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: [localhost:9090]
+  - job_name: netcraze
+    scrape_timeout: 10s
+    static_configs:
+      - targets: [router-exporter:9780]
+  - job_name: icmp
+    metrics_path: /probe
+    scrape_interval: 15s
+    scrape_timeout: 6s
+    params:
+      module: [icmp_ipv4]
+    static_configs:
+      - targets: [192.168.8.1]
+        labels: {location: router}
+      - targets: [1.1.1.1, 8.8.8.8]
+        labels: {location: internet}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+  - job_name: https
+    metrics_path: /probe
+    scrape_interval: 30s
+    scrape_timeout: 10s
+    params:
+      module: [https_ipv4]
+    static_configs:
+      - targets: [https://example.com, https://ya.ru]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+  - job_name: dns
+    metrics_path: /probe
+    scrape_interval: 30s
+    scrape_timeout: 6s
+    params:
+      module: [dns_udp]
+    static_configs:
+      - targets: ['192.168.8.1:53', '1.1.1.1:53', '8.8.8.8:53']
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
