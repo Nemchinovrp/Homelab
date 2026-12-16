@@ -16,6 +16,7 @@ import requests
 from argon2.low_level import Type, hash_secret_raw
 from prometheus_client import CollectorRegistry, start_http_server
 from prometheus_client.core import GaugeMetricFamily, CounterMetricFamily
+import extended
 
 LOG = logging.getLogger('netcraze')
 
@@ -232,7 +233,7 @@ def client_metrics(m, data, associations):
         l = {'mac': mac}
         a = stations.get(mac, {})
         m.add('client_info', 1, dict(l, name=h.get('name') or h.get('hostname') or mac,
-              ip=h.get('ip', ''), interface=h.get('interface', ''), ssid=h.get('ssid') or a.get('ssid', '')))
+              ip=h.get('ip', ''), interface=(h.get('interface', {}).get('id', '') if isinstance(h.get('interface'), dict) else h.get('interface', '')), ssid=h.get('ssid') or a.get('ssid', '')))
         m.add('client_online', flag(h.get('active')), l)
         m.add('client_wifi_associated', 1 if mac in stations else None, l)
         m.add('client_signal_dbm', number(a.get('rssi', h.get('rssi'))), l)
@@ -255,6 +256,7 @@ class Collector:
         initial.add('rci_up', 0)
         self.snapshot = list(initial.families.values())
         self.last_success = 0
+        self.unsupported = {}
 
     def collect(self):
         with self.lock:
@@ -266,13 +268,21 @@ class Collector:
         self.router.deadline = start + min(25, self.interval - 5)
         m = Metrics(self.name)
         def fetch(name, path, params=None):
+            if self.unsupported.get(name, 0) > time.monotonic():
+                m.add('collector_supported', 0, {'collector': name})
+                return None
             try:
                 d = self.router.get(path, params)
                 m.add('collector_success', 1, {'collector': name})
+                m.add('collector_supported', 1, {'collector': name})
                 return d
             except Exception as e:
                 # Never log response bodies, headers, passwords or session cookies.
-                LOG.warning('%s unavailable (%s)', name, type(e).__name__)
+                status = getattr(getattr(e, 'response', None), 'status_code', 0) or 0
+                if status == 404:
+                    self.unsupported[name] = time.monotonic() + 3600
+                    m.add('collector_supported', 0, {'collector': name})
+                LOG.warning('%s unavailable (%s, HTTP %s)', name, type(e).__name__, status)
                 m.add('collector_success', 0, {'collector': name})
                 return None
         system = fetch('system', '/rci/show/system')
@@ -307,6 +317,35 @@ class Collector:
                 if isinstance(s, dict):
                     stats[ident] = s
             interface_metrics(m, interfaces, stats)
+            extra_data = {'internet': internet}
+            paths = {
+                'cpu': 'system/cpustat', 'mesh': 'mws/member', 'mesh_associations': 'mws/associations',
+                'processes': 'processes', 'dhcp': 'ip/dhcp/bindings', 'arp': 'ip/arp',
+                'routes4': 'ip/route', 'routes6': 'ipv6/route', 'conntrack': 'ip/conntrack',
+                'upnp': 'upnp/redirect', 'ntp': 'ntp/status', 'pingcheck': 'ping-check',
+                'media': 'media', 'nameservers': 'ip/name-server', 'dns': 'dns-proxy',
+            }
+            for name, path in paths.items():
+                extra_data[name] = fetch(name, '/rci/show/' + path)
+            parsers = {
+                'system_extra': lambda: extended.system_extra(m, system, extra_data['cpu'], version),
+                'interfaces_extra': lambda: extended.interfaces_extra(m, interfaces, stats),
+                'clients_extra': lambda: extended.clients_extra(m, hosts, associations, interfaces),
+                'mesh': lambda: extended.mesh_metrics(m, extra_data['mesh'], extra_data['mesh_associations']),
+                'processes': lambda: extended.process_metrics(m, extra_data['processes']) if extra_data['processes'] is not None else None,
+                'network': lambda: extended.network_metrics(m, extra_data),
+                'services': lambda: extended.service_metrics(m, extra_data),
+                'dns': lambda: extended.dns_metrics(m, extra_data['dns']),
+            }
+            for name, parse in parsers.items():
+                # A malformed optional response must not erase the core system metrics.
+                try:
+                    parse()
+                    m.add('parser_success', 1, {'parser': name})
+                except Exception as e:
+                    LOG.warning('Parser %s failed (%s)', name, type(e).__name__)
+                    m.add('parser_success', 0, {'parser': name})
+
         m.add('last_success_timestamp_seconds', self.last_success)
         m.add('poll_duration_seconds', time.monotonic() - start)
         with self.lock:
